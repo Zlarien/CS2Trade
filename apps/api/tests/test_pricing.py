@@ -1,6 +1,7 @@
 import httpx
 import pytest
 
+from dependencies import get_price_sources
 from pricing.skinport import ITEMS_ENDPOINT, SkinportPriceSource
 from pricing.steam_market import PRICEOVERVIEW_ENDPOINT, SteamMarketPriceSource, parse_eur_price
 
@@ -203,3 +204,13 @@ async def test_steam_market_uses_cache_on_second_call() -> None:
     await source.get_price("AK-47 | Redline (Field-Tested)")
 
     assert len(calls) == 1
+
+
+def test_both_price_sources_share_the_cache() -> None:
+    """Le cache existait, testé, mais rien ne le branchait : 85 objets sur 85 sans prix."""
+    cache = FakeCache()
+    client = _client_with_handler(lambda request: httpx.Response(200))
+
+    sources = get_price_sources(http_client=client, redis_client=cache)
+
+    assert [source._cache for source in sources] == [cache, cache]
