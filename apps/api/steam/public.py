@@ -56,8 +56,8 @@ async def resolve_steam_id64(
 
     if steam_api_key is None:
         raise SteamApiKeyRequired(
-            "cet identifiant necessite STEAM_API_KEY (vanity name) ; "
-            "utilise ton SteamID64 ou l'URL steamcommunity.com/profiles/<id> a la place"
+            "cet identifiant nécessite STEAM_API_KEY (vanity name) ; "
+            "utilise ton SteamID64 ou l'URL steamcommunity.com/profiles/<id> à la place"
         )
 
     response = await http_client.get(
@@ -68,7 +68,7 @@ async def resolve_steam_id64(
         response.raise_for_status()
     except httpx.HTTPStatusError as exc:
         raise SteamProfileError(
-            f"reponse Steam inattendue ({response.status_code}) lors de la resolution du profil"
+            f"réponse Steam inattendue ({response.status_code}) lors de la résolution du profil"
         ) from exc
     result = response.json().get("response", {})
     if result.get("success") != 1:
@@ -92,21 +92,21 @@ async def fetch_inventory(
         response = await http_client.get(url, params=params)
         if response.status_code == 403:
             raise PrivateInventoryError(
-                "inventaire prive ou introuvable : rends-le public temporairement pour l'import"
+                "inventaire privé ou introuvable : rends-le public temporairement pour l'import"
             )
         if response.status_code == 429:
             raise SteamProfileError(
-                "Steam limite les requetes en ce moment (429), reessaie dans quelques minutes"
+                "Steam limite les requêtes en ce moment (429), réessaie dans quelques minutes"
             )
         try:
             response.raise_for_status()
         except httpx.HTTPStatusError as exc:
             raise SteamProfileError(
-                f"reponse Steam inattendue ({response.status_code})"
+                f"réponse Steam inattendue ({response.status_code})"
             ) from exc
         payload = response.json()
         if not payload.get("success"):
-            raise SteamProfileError("reponse Steam invalide")
+            raise SteamProfileError("réponse Steam invalide")
 
         assets.extend(payload.get("assets") or [])
         descriptions.extend(payload.get("descriptions") or [])

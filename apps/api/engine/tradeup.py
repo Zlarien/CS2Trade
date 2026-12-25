@@ -60,14 +60,14 @@ def _resolve_inputs(inputs: list[OwnedItem]) -> list[SkinRef]:
 def _validate_same_category(inputs: list[OwnedItem]) -> bool:
     stattrak_flags = {item.stattrak for item in inputs}
     if len(stattrak_flags) > 1:
-        raise TradeUpNotEligible("les 10 items doivent etre tous normaux ou tous StatTrak")
+        raise TradeUpNotEligible("les 10 items doivent être tous normaux ou tous StatTrak")
     return stattrak_flags.pop()
 
 
 def _validate_same_rarity(skins: list[SkinRef]) -> str:
     rarities = {skin.rarity for skin in skins}
     if len(rarities) > 1:
-        raise TradeUpNotEligible(f"les 10 items n'ont pas la meme rarete : {sorted(rarities)}")
+        raise TradeUpNotEligible(f"les 10 items n'ont pas la même rareté : {sorted(rarities)}")
     return rarities.pop()
 
 
@@ -84,11 +84,11 @@ async def compute_trade_up(
 
     target_rarity = rules.next_rarity(input_rarity)
     if target_rarity is None:
-        raise TradeUpNotEligible(f"{input_rarity} est deja le palier maximum, pas de trade-up")
+        raise TradeUpNotEligible(f"{input_rarity} est déjà le palier maximum, pas de trade-up")
 
     collection_counts = Counter(skin.collection for skin in skins)
     if None in collection_counts:
-        raise TradeUpNotEligible("un item sans collection ne peut pas etre trade up")
+        raise TradeUpNotEligible("un item sans collection ne peut pas être échangé")
 
     eligible_by_collection: dict[str, list[SkinRef]] = {}
     for collection in collection_counts:
@@ -99,7 +99,7 @@ async def compute_trade_up(
         ]
         if not candidates:
             raise TradeUpNotEligible(
-                f"la collection {collection} n'a pas de skin {target_rarity} eligible"
+                f"la collection {collection} n'a pas de skin {target_rarity} éligible"
             )
         eligible_by_collection[collection] = candidates
 

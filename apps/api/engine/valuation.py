@@ -15,7 +15,7 @@ def build_market_hash_name(
     base_name: str, wear: str, stattrak: bool = False, souvenir: bool = False
 ) -> str:
     if stattrak and souvenir:
-        raise ValueError("un skin ne peut pas etre a la fois StatTrak et Souvenir")
+        raise ValueError("un skin ne peut pas être à la fois StatTrak et Souvenir")
     prefix = "StatTrak™ " if stattrak else "Souvenir " if souvenir else ""
     return f"{prefix}{base_name} ({wear})"
 

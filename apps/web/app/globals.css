@@ -1,24 +1,39 @@
 :root {
   color-scheme: light dark;
-  --border: #d0d0d0;
-  --muted: #666;
+  --bg: light-dark(#fafaf9, #121316);
+  --text: light-dark(#1b1c1f, #eeeef0);
+  --muted: light-dark(#5d6068, #a3a6b0);
+  --border: light-dark(#dfe0e4, #2b2e35);
+  --field: light-dark(#fff, #1b1d22);
+  --sell: light-dark(#1d5fbf, #8fbcff);
+  --trade: light-dark(#8a5200, #f2bd6b);
+  --hold: light-dark(#5d6068, #b9bcc6);
+  --safe: light-dark(#1b7046, #83d6a6);
 }
 
 body {
+  background: var(--bg);
+  color: var(--text);
   font-family:
     system-ui,
     -apple-system,
     "Segoe UI",
     sans-serif;
   margin: 0;
-  padding: 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
   max-width: 960px;
   margin-inline: auto;
   line-height: 1.5;
 }
 
 h1 {
-  margin-bottom: 0.25rem;
+  margin-block: 0 0.25rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.15rem;
 }
 
 section {
@@ -33,15 +48,28 @@ form {
   flex-wrap: wrap;
 }
 
+input,
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
 input {
   flex: 1;
   min-width: 220px;
-  padding: 0.5rem;
+  padding: 0.5rem 0.75rem;
 }
 
 button {
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.9rem;
   cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--muted);
 }
 
 button:disabled {
@@ -58,13 +86,68 @@ table {
 th,
 td {
   text-align: left;
-  padding: 0.4rem 0.6rem;
+  padding: 0.6rem;
   border-bottom: 1px solid var(--border);
 }
 
-td:last-child,
-th:last-child {
+th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+td:first-child {
+  font-weight: 600;
+}
+
+td:nth-child(3) {
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-wrap: pretty;
+}
+
+/* Les prix s'alignent au chiffre près. */
+th:nth-child(4),
+td:nth-child(4) {
   text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+th:nth-child(5),
+td:nth-child(5) {
+  text-align: right;
+}
+
+.wear {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
+.badge {
+  --tone: var(--hold);
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  border-radius: 999px;
+  color: var(--tone);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge.sell {
+  --tone: var(--sell);
+}
+
+.badge.trade_up {
+  --tone: var(--trade);
+}
+
+.badge.protected {
+  --tone: var(--safe);
 }
 
 .muted {
@@ -75,10 +158,52 @@ th:last-child {
   display: flex;
   gap: 1.5rem;
   flex-wrap: wrap;
+  align-items: baseline;
   font-size: 1.1rem;
   margin-block: 1rem;
 }
 
 .summary-bar strong {
-  font-size: 1.3rem;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Téléphone : une ligne du tableau devient une fiche, rien ne sort de l'écran. */
+@media (max-width: 640px) {
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  table,
+  tbody {
+    display: block;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 1rem;
+    align-items: center;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 0;
+    border: 0;
+  }
+
+  td:nth-child(2) {
+    justify-self: end;
+  }
+
+  td:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  td:nth-child(4) {
+    text-align: left;
+    font-size: 1.1rem;
+  }
 }

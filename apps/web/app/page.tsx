@@ -21,8 +21,8 @@ export default function HomePage() {
       <h1>CS2Trade</h1>
       <p>
         Analyse ton inventaire CS2 et recommande, item par item, de garder, vendre ou faire un
-        trade-up contract, pour faire croitre la valeur totale de l&apos;inventaire. Calcul
-        deterministe, base sur les prix marche actuels.
+        trade-up contract, pour faire croître la valeur totale de l&apos;inventaire. Calcul
+        déterministe, basé sur les prix actuels du marché.
       </p>
 
       <section>
@@ -37,7 +37,7 @@ export default function HomePage() {
       <section>
         <h2>Import manuel</h2>
         <p>
-          Sans lier ton compte : ton inventaire doit etre temporairement public le temps de
+          Sans lier ton compte : ton inventaire doit être temporairement public le temps de
           l&apos;import.
         </p>
         <form onSubmit={handleManualImport}>

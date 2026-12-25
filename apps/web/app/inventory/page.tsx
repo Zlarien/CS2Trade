@@ -25,6 +25,9 @@ const ACTION_LABELS: Record<ItemRecommendation["action"], string> = {
   trade_up: "Trade-up",
 };
 
+// « 1 objet », « 19 objets » : en français, le pluriel commence à deux.
+const compte = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`;
+
 export default function InventoryPage() {
   return (
     <Suspense fallback={<main><p>Chargement...</p></main>}>
@@ -85,7 +88,8 @@ function InventoryView() {
     }
   }
 
-  if (loading) {
+  // Au premier chargement seulement : pendant une mise à jour, le tableau reste à l'écran.
+  if (loading && !data) {
     return (
       <main>
         <p>Chargement...</p>
@@ -94,7 +98,7 @@ function InventoryView() {
   }
 
   if (error) {
-    const notLoggedIn = !identifier && error.includes("authentifie");
+    const notLoggedIn = !identifier && error.includes("authentifié");
     return (
       <main>
         <p>{notLoggedIn ? "Connecte-toi d'abord via Steam, ou importe un SteamID64." : `Erreur : ${error}`}</p>
@@ -115,28 +119,26 @@ function InventoryView() {
     <main>
       <h1>Inventaire {data.steamid64}</h1>
       <p>
-        {data.item_count} item(s) reconnu(s)
+        {compte(data.item_count, "objet reconnu", "objets reconnus")}
         {data.skipped_unknown_items > 0 &&
-          `, ${data.skipped_unknown_items} ignore(s) (hors referentiel)`}
+          `, ${compte(data.skipped_unknown_items, "ignoré", "ignorés")} (hors référentiel)`}
         .{" "}
         {data.float_is_estimated &&
-          "Float approxime (Steam ne l'expose pas via ses APIs publiques)."}
+          "Float approximé (Steam ne l'expose pas via ses API publiques)."}
       </p>
 
       <div className="summary-bar">
         <span>
-          Valeur marche si vendu maintenant : <strong>{sellValue.toFixed(2)} EUR</strong>
+          Valeur marché si vendu maintenant : <strong>{sellValue.toFixed(2)} EUR</strong>
         </span>
         {tradeUpCount > 0 && (
           <span className="muted">
-            + {tradeUpCount} item(s) en trade-up recommande (EV, pas une valeur de revente)
+            + {compte(tradeUpCount, "objet", "objets")} en trade-up recommandé (EV, pas une valeur de revente)
           </span>
         )}
       </div>
 
       {history.length > 1 && <PortfolioChart snapshots={history} />}
-
-      {data.authenticated && <InvestorAdviceBox />}
 
       <table>
         <thead>
@@ -156,10 +158,14 @@ function InventoryView() {
                 <td>
                   {item.stattrak ? "StatTrak™ " : ""}
                   {item.base_name}
-                  {item.wear && ` (${item.wear})`}
+                  {item.wear && <span className="wear">{item.wear}</span>}
                 </td>
-                <td>{item.excluded ? "Protege" : rec ? ACTION_LABELS[rec.action] : "-"}</td>
-                <td>{item.excluded ? "Exclu par toi, jamais touche" : (rec?.reason ?? "-")}</td>
+                <td>
+                  <span className={`badge ${item.excluded ? "protected" : (rec?.action ?? "")}`}>
+                    {item.excluded ? "Protégé" : rec ? ACTION_LABELS[rec.action] : "-"}
+                  </span>
+                </td>
+                <td>{item.excluded ? "Exclu par toi, jamais touché" : (rec?.reason ?? "-")}</td>
                 <td>{rec?.price != null ? rec.price.toFixed(2) : "-"}</td>
                 {data.authenticated && (
                   <td>
@@ -176,6 +182,8 @@ function InventoryView() {
           })}
         </tbody>
       </table>
+
+      {data.authenticated && <InvestorAdviceBox />}
     </main>
   );
 }
@@ -209,8 +217,8 @@ function InvestorAdviceBox() {
     <section>
       <h2>IA investisseur (premium)</h2>
       <p>
-        Synthetise en langage naturel les recommandations deja calculees ci-dessous. Ne
-        recalcule jamais un prix ni une probabilite.
+        Synthétise en langage naturel les recommandations déjà calculées ci-dessus. Ne
+        recalcule jamais un prix ni une probabilité.
       </p>
       <input
         value={question}
@@ -221,7 +229,7 @@ function InvestorAdviceBox() {
       <button onClick={ask} disabled={loading}>
         {loading ? "..." : "Demander conseil"}
       </button>
-      {premiumRequired && <p>Fonctionnalite premium, ton compte est en tier gratuit.</p>}
+      {premiumRequired && <p>Fonctionnalité premium, ton compte est en tier gratuit.</p>}
       {error && <p>Erreur : {error}</p>}
       {summary && <p>{summary}</p>}
     </section>

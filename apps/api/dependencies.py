@@ -59,10 +59,10 @@ async def get_current_steamid64(
     redis_client: Redis = Depends(get_redis_client),
 ) -> str:
     if session_id is None:
-        raise HTTPException(status_code=401, detail="non authentifie")
+        raise HTTPException(status_code=401, detail="non authentifié")
     steamid64 = await get_session_steamid64(session_id, redis_client)
     if steamid64 is None:
-        raise HTTPException(status_code=401, detail="session invalide ou expiree")
+        raise HTTPException(status_code=401, detail="session invalide ou expirée")
     return steamid64
 
 
@@ -95,7 +95,7 @@ async def require_premium_tier(user: User = Depends(get_current_user)) -> User:
     if user.tier != "premium":
         raise HTTPException(
             status_code=403,
-            detail=f"fonctionnalite premium, ton tier actuel est '{user.tier}'",
+            detail=f"fonctionnalité premium, ton tier actuel est '{user.tier}'",
         )
     return user
 

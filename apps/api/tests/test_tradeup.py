@@ -93,7 +93,7 @@ async def test_trade_up_rejects_mixed_stattrak() -> None:
 async def test_trade_up_rejects_mixed_rarity() -> None:
     inputs = _ten_mag7_inputs()
     inputs[0] = OwnedItem("AK-47 | Redline", 0.2)  # Classified, pas Mil-Spec
-    with pytest.raises(TradeUpNotEligible, match="rarete"):
+    with pytest.raises(TradeUpNotEligible, match="rareté"):
         await compute_trade_up(inputs, [_full_price_source()])
 
 

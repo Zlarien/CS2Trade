@@ -112,7 +112,7 @@ async def recommend_for_inventory(
             recommendations[item.item_id] = ItemRecommendation(
                 item_id=item.item_id,
                 action=Action.HOLD,
-                reason="skin inconnu dans le referentiel",
+                reason="skin inconnu dans le référentiel",
             )
             continue
 
@@ -124,7 +124,7 @@ async def recommend_for_inventory(
             recommendations[item.item_id] = ItemRecommendation(
                 item_id=item.item_id,
                 action=Action.HOLD,
-                reason="prix indisponible sur les sources configurees",
+                reason="prix indisponible sur les sources configurées",
             )
             continue
 
@@ -132,8 +132,8 @@ async def recommend_for_inventory(
             item_id=item.item_id,
             action=Action.SELL,
             reason=(
-                f"pas de trade-up rentable identifie, "
-                f"valeur marche {valuation.price:.2f} {valuation.currency}"
+                f"pas de trade-up rentable identifié, "
+                f"valeur marché {valuation.price:.2f} {valuation.currency}"
             ),
             price=valuation.price,
         )
@@ -171,7 +171,7 @@ async def recommend_for_misc_items(
                 ItemRecommendation(
                     item_id=item.item_id,
                     action=Action.HOLD,
-                    reason="prix indisponible sur les sources configurees",
+                    reason="prix indisponible sur les sources configurées",
                 )
             )
         else:
@@ -179,7 +179,7 @@ async def recommend_for_misc_items(
                 ItemRecommendation(
                     item_id=item.item_id,
                     action=Action.SELL,
-                    reason=f"valeur marche {valuation.price:.2f} {valuation.currency}",
+                    reason=f"valeur marché {valuation.price:.2f} {valuation.currency}",
                     price=valuation.price,
                 )
             )
