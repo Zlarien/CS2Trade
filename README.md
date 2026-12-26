@@ -64,7 +64,7 @@ cd apps/api && pytest -q
 ```text
 ........................................................................ [ 69%]
 ................................                                         [100%]
-104 passed
+112 passed
 ```
 
 No real network, PostgreSQL or Redis needed: the tests use fakes and an in-memory SQLite. `ruff check .` and `lint-imports` pass; in `apps/web`, `npm run lint` and `npm run build` pass.

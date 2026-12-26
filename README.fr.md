@@ -17,7 +17,7 @@ git clone https://github.com/Zlarien/CS2Trade.git && cd CS2Trade/apps/api
 python -m venv .venv && . .venv/Scripts/activate   # Linux, macOS : . .venv/bin/activate
 pip install -e ".[dev]"
 python ../../docs/try_engine.py
-pytest -q                                          # 104 tests
+pytest -q                                          # 112 tests
 ```
 
 ## Statut

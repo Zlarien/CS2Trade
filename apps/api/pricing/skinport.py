@@ -47,9 +47,14 @@ class SkinportPriceSource(PriceSource):
         if cached is not None:
             return cached
 
-        response = await self._http_client.get(
-            ITEMS_ENDPOINT, params={"app_id": CS2_APP_ID, "currency": "EUR"}
-        )
+        try:
+            response = await self._http_client.get(
+                ITEMS_ENDPOINT, params={"app_id": CS2_APP_ID, "currency": "EUR"}
+            )
+        except httpx.RequestError as exc:
+            # Aucune réponse (coupure, délai dépassé) : même repli qu'une erreur HTTP.
+            logger.warning("skinport injoignable : %r", exc)
+            return {}
         try:
             response.raise_for_status()
         except httpx.HTTPStatusError as exc:

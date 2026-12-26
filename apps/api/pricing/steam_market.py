@@ -58,14 +58,19 @@ class SteamMarketPriceSource(PriceSource):
 
         await self._respect_rate_limit()
 
-        response = await self._http_client.get(
-            PRICEOVERVIEW_ENDPOINT,
-            params={
-                "appid": CS2_APP_ID,
-                "currency": CURRENCY_EUR,
-                "market_hash_name": item_name,
-            },
-        )
+        try:
+            response = await self._http_client.get(
+                PRICEOVERVIEW_ENDPOINT,
+                params={
+                    "appid": CS2_APP_ID,
+                    "currency": CURRENCY_EUR,
+                    "market_hash_name": item_name,
+                },
+            )
+        except httpx.RequestError as exc:
+            # Aucune réponse : une vraie panne, contrairement à l'erreur HTTP ci-dessous.
+            logger.warning("steam_market injoignable pour %r : %r", item_name, exc)
+            return None
         try:
             response.raise_for_status()
         except httpx.HTTPStatusError as exc:

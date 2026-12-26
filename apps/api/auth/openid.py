@@ -37,7 +37,10 @@ async def verify_openid_callback(
     verify_params = dict(params)
     verify_params["openid.mode"] = "check_authentication"
 
-    response = await http_client.post(STEAM_OPENID_ENDPOINT, data=verify_params)
+    try:
+        response = await http_client.post(STEAM_OPENID_ENDPOINT, data=verify_params)
+    except httpx.RequestError as exc:
+        raise OpenIDVerificationError("Steam ne répond pas pendant la vérification") from exc
     try:
         response.raise_for_status()
     except httpx.HTTPStatusError as exc:

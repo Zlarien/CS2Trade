@@ -60,10 +60,13 @@ async def resolve_steam_id64(
             "utilise ton SteamID64 ou l'URL steamcommunity.com/profiles/<id> à la place"
         )
 
-    response = await http_client.get(
-        RESOLVE_VANITY_URL_ENDPOINT,
-        params={"key": steam_api_key, "vanityurl": identifier},
-    )
+    try:
+        response = await http_client.get(
+            RESOLVE_VANITY_URL_ENDPOINT,
+            params={"key": steam_api_key, "vanityurl": identifier},
+        )
+    except httpx.RequestError as exc:
+        raise SteamProfileError("Steam ne répond pas, réessaie dans quelques minutes") from exc
     try:
         response.raise_for_status()
     except httpx.HTTPStatusError as exc:
@@ -89,7 +92,10 @@ async def fetch_inventory(
         if start_assetid is not None:
             params["start_assetid"] = start_assetid
 
-        response = await http_client.get(url, params=params)
+        try:
+            response = await http_client.get(url, params=params)
+        except httpx.RequestError as exc:
+            raise SteamProfileError("Steam ne répond pas, réessaie dans quelques minutes") from exc
         if response.status_code == 403:
             raise PrivateInventoryError(
                 "inventaire privé ou introuvable : rends-le public temporairement pour l'import"
